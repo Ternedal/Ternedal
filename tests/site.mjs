@@ -11,6 +11,17 @@ assert.ok(pages.size > 0);
 assert.equal(pages.size, products.length, 'Two products share a page');
 assert.equal(new Set(projects.map(p => p.repo)).size, projects.length, 'Duplicate repo');
 
+const covers = new Set();
+for (const {repo,cover} of projects) {
+  assert.match(cover, /^[a-z0-9-]+$/, 'Missing or invalid cover for ' + repo);
+  assert.ok(!covers.has(cover), 'Reused cover for ' + repo);
+  covers.add(cover);
+  const bytes = readFileSync(new URL('assets/' + cover + '.webp',root));
+  assert.equal(bytes.toString('ascii',0,4),'RIFF',repo);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP',repo);
+  assert.equal(bytes.readUInt32LE(4) + 8,bytes.length,'Incomplete cover for ' + repo);
+}
+
 const demos = runInNewContext(read('demos.js') + '\ndemos', {
   $: () => null,
   document: { addEventListener() {} }

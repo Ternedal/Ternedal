@@ -117,7 +117,13 @@ function picture(project) {
   const photo = document.createElement('img');
   photo.className='art';
   photo.alt='';
+  photo.width=1024;
+  photo.height=512;
   photo.loading='lazy';
+  photo.decoding='async';
+  photo.onerror=()=>{
+    if (photo.isConnected) photo.replaceWith(illustration(project.art));
+  };
   photo.src='assets/'+project.cover+'.webp';
   return photo;
 }

@@ -16,32 +16,32 @@ const projects = [
     detail: 'VoiceRig finder den relevante taler i klippene og bygger en profil på Windows. ModelRig kan derefter bruge profilen til at læse svar højt. Talegenkendelsen ligger i ModelRig.'
   },
   {
-    name: 'ModelRig', repo: 'ModelRig', group: 'Lokal AI', art: 'stack',
+    name: 'ModelRig', repo: 'ModelRig', cover: 'modelrig', group: 'Lokal AI', art: 'stack',
     summary: 'Det lokale system bag Kalivs modeller, hukommelse og værktøjer.',
     detail: 'ModelRig forbinder Kalivs klienter med sprogmodeller via Ollama. Det håndterer også søgning i dokumenter, talegenkendelse og brugerens godkendelse af handlinger. Der findes en valgfri skyfunktion.'
   },
   {
-    name: 'KalivHub Receiver', repo: 'KalivHub-Receiver', group: 'Hjemmet', art: 'rings',
+    name: 'KalivHub Receiver', repo: 'KalivHub-Receiver', cover: 'receiver', group: 'Hjemmet', art: 'rings',
     summary: 'Vis udvalgte oplysninger fra Home Assistant på en skærm med Google Cast.',
     detail: 'Modtageren viser den tilstand, som KalivHub sender til skærmen. Den kontakter ikke selv Home Assistant. Som udgangspunkt kan du kun se oplysningerne. Afsenderen kan aktivere betjening.'
   },
   {
-    name: 'VisionRig', repo: 'VisionRig', group: 'Lokal AI', art: 'iris',
+    name: 'VisionRig', repo: 'VisionRig', cover: 'visionrig', group: 'Lokal AI', art: 'iris',
     summary: 'Omsæt billeder fra kameraer og sensorer til observationer, Kaliv kan arbejde med.',
     detail: 'VisionRig beskriver blandt andet objekter, positioner og indbyrdes afstande. ModelRig modtager strukturerede observationer i stedet for den rå billedstrøm og fortolker, hvad de betyder.'
   },
   {
-    name: 'BodyRig', repo: 'BodyRig', group: 'Medier og VR', art: 'shape',
+    name: 'BodyRig', repo: 'BodyRig', cover: 'bodyrig', group: 'Medier og VR', art: 'shape',
     summary: 'Giv Kalivs digitale figur en kropsprofil og et genkendeligt bevægelsesmønster.',
     detail: 'BodyRig samler oplysninger om udseende og bevægelse i en profil og beregner figurens bevægelser. Klienten i eksempelvis VR tegner derefter figuren ud fra de beregninger.'
   },
   {
-    name: 'LanguageRig', repo: 'LanguageRig', group: 'Lokal AI', art: 'pages',
+    name: 'LanguageRig', repo: 'LanguageRig', cover: 'languagerig', group: 'Lokal AI', art: 'pages',
     summary: 'Træn en dansk sprogmodel videre på bøger i EPUB- og PDF-format.',
     detail: 'Med dette kommandolinjeværktøj kan du udvælge materiale, opdele datasæt efter værk og sammenligne modeller før og efter træning. Modulet installeres separat fra ModelRig.'
   },
   {
-    name: 'KalivNexus', repo: 'KalivNexus', group: 'Lokal AI', art: 'nodes',
+    name: 'KalivNexus', repo: 'KalivNexus', cover: 'nexus', group: 'Lokal AI', art: 'nodes',
     summary: 'En prototype til at finde og gennemgå API’er og værktøjer lokalt.',
     detail: 'KalivNexus samler beskrivelser af API’er og MCP-værktøjer i et søgbart katalog. Man kan gennemgå og godkende dem manuelt. Prototypen er endnu ikke integreret i ModelRig.'
   }

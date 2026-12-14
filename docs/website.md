@@ -7,7 +7,7 @@
 - Vedligehold de offentlige projektbeskrivelser i `dist/projects.js`. De tre første projekter vises på forsiden. Søgning og filtre omfatter hele kataloget.
 - Brug projektets nøjagtige GitHub-navn i `repo`. Kontrollér, at projektet er offentligt og egnet til omtale.
 - `group` bestemmer filteret. Genbrug en eksisterende værdi for at samle beslægtede projekter.
-- `cover` vælger en WebP-fil i `dist/assets/` uden filendelsen. Uden den bruges den geometriske tegning fra `art`.
+- `cover` vælger en WebP-fil i `dist/assets/` uden filendelsen. Hvert projekt har sit eget billede på 1024 × 512 pixels. Hold hovedmotivet tæt på midten og over teksten, så det også er synligt på smalle kort. Projektvinduet viser hele billedet. Hvis billedet ikke kan hentes, vises den geometriske tegning fra `art`.
 - `site` er et valgfrit link til projektets egen hjemmeside. Undlad private projekter, endpoints og nøgler.
 
 ## Projektkort
@@ -36,7 +36,7 @@ Landskabet i visionsafsnittet tegnes lokalt af `dist/landscape.js`. Forsidemotiv
 
 ## Før en eventuel udgivelse
 
-Kør eventuelt `node tests/site.mjs` fra roden med Node.js 22 eller nyere. Testen kontrollerer lokale HTML-links, scripts, demoernes tilknytning, projektkortets forbindelser og rundvisningen. Eksterne kilder skal tjekkes særskilt.
+Kør eventuelt `node tests/site.mjs` fra roden med Node.js 22 eller nyere. Testen kontrollerer lokale HTML-links, billedfiler, scripts, demoernes tilknytning, projektkortets forbindelser og rundvisningen. Eksterne kilder skal tjekkes særskilt.
 
 1. Kontrollér kataloget på mobil og desktop. Kombinér et filter med en søgning, og nulstil en tom resultatliste.
 2. Åbn en produktside med tastaturet, afprøv demoen, og gå tilbage til hele kataloget. Åbn et projekt uden produktside og luk dialogen med Escape. Genindlæs et direkte demolink.
