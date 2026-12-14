@@ -1,4 +1,3 @@
-const $ = selector => document.querySelector(selector);
 const cards = $('.cards');
 const modal = $('dialog');
 const input = $('#search-box input');
@@ -113,29 +112,6 @@ function drawArt(canvas,type) {
   }
 }
 
-function element(tag, text, className) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-
-const menu=$('#menu');
-function setMenu(open) {
-  menu.setAttribute('aria-expanded',String(open));
-  $('header').classList.toggle('open',open);
-}
-menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true');
-document.addEventListener('click',event=>{
-  if (!menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && $('header').classList.contains('open')) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-
 function picture(project) {
   if (!project.cover) return illustration(project.art);
   const photo = document.createElement('img');
@@ -146,7 +122,12 @@ function picture(project) {
   return photo;
 }
 
-function projectButton(project,label) {
+function projectControl(project,label) {
+  if (project.page) {
+    const link=element('a',label);
+    link.href=project.page;
+    return link;
+  }
   const button=element('button',label);
   button.setAttribute('aria-haspopup','dialog');
   button.onclick=()=>openProject(project);
@@ -191,9 +172,7 @@ const entries=projects.map((project,index)=>{
   const card=element('article','','card');
   const copy=element('div','','copy');
   const heading=element('h3','');
-  const button=projectButton(project,project.name);
-  button.setAttribute('aria-label',project.name);
-  heading.append(button);
+  heading.append(projectControl(project,project.name));
   copy.append(element('div',project.group,'meta'),heading,element('p',project.summary));
   card.append(picture(project),copy);
   card.hidden=index>=3;
@@ -227,6 +206,12 @@ function toggleCatalogue() {
 }
 $('#browse b').textContent=projects.length;
 $('#browse').onclick=toggleCatalogue;
+function openCatalogue() {
+  if(location.hash!=='#katalog') return;
+  if(!catalogue) toggleCatalogue();
+  $('#projekter').scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange',openCatalogue);
 for (const group of new Set(['Alle',...projects.map(p=>p.group)])) {
   const button=element('button',group);
   button.onclick=()=>{selected=group; filter();};
@@ -242,6 +227,7 @@ $('#empty button').onclick=()=>{
 $('.dismiss').onclick=()=>modal.close();
 modal.onclick=event=>{ if(event.target===modal) modal.close(); };
 filter();
+openCatalogue();
 
 const examples=[
   {name:'Tale', steps:[
@@ -270,11 +256,11 @@ function showExample(example) {
     const step=element('li','');
     if (!project) continue;
     if(!shown.has(repo)) {
-      const pin=projectButton(project,project.name);
+      const pin=projectControl(project,project.name);
       pins.append(pin);
       shown.add(repo);
     }
-    const label=projectButton(project,project.name);
+    const label=projectControl(project,project.name);
     step.append(label,element('p',description));
     list.append(step);
   }

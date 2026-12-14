@@ -3,6 +3,16 @@ const demos=new Map();
 const bench=$('#workbench');
 let cleanup;
 function renderDemos() {
+  const standalone=document.body.dataset.product;
+  if (standalone) {
+    const demo=demos.get(standalone);
+    if (!demo) return;
+    $('.brief h2').textContent=demo.heading;
+    $('.brief p').textContent=demo.intro;
+    $('.caption').textContent=demo.note;
+    demo.run();
+    return;
+  }
   const tabs=$('.switches');
   tabs.replaceChildren();
   for(const project of projects.filter(p=>demos.has(p.repo))) {
@@ -36,8 +46,8 @@ function showDemo(repo) {
   $('.brief h3').textContent=demo.heading;
   $('.brief p').textContent=demo.intro;
   $('.caption').textContent=demo.note;
-  $('#info').textContent='Om '+project.name;
-  $('#info').onclick=()=>openProject(project);
+  $('#info').textContent='Udforsk '+project.name;
+  $('#info').href=project.page;
   bench.replaceChildren();
   cleanup=demo.run();
 }

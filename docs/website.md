@@ -10,6 +10,12 @@
 - `cover` vælger en WebP-fil i `dist/assets/` uden filendelsen. Uden den bruges den geometriske tegning fra `art`.
 - `site` er et valgfrit link til projektets egen hjemmeside. Undlad private projekter, endpoints og nøgler.
 
+## Produktsider
+
+Kaliv, VoiceRig og SkyPlayer Engine har hver sin HTML-fil i `dist/`. Redigér tekst, dato og kildelinks direkte i filen. Hold versionsoplysninger og status adskilt fra visionen. Brug en konkret kilde ved opdatering af status.
+
+Når et projekt får en produktside, skal `page` i kataloget pege på filen, og sidens `data-product` skal svare til `repo`. Tilføj demoen med samme nøgle i `demos.js`. Forbind siden med rundvisningen via »Næste projekt«. Siderne deler `product.css`, `site.css` og menukoden i `common.js`. Linket `index.html#katalog` åbner hele kataloget. Projekter uden `page` vises i dialogvinduer.
+
 ## Eksempler og grafik
 
 Eksemplerne i `dist/demos.js` og visionen i `dist/site.js` bruger `repo` som nøgle. Ved omdøbning eller fjernelse af et projekt skal du også tjekke disse referencer. Direkte links bruger `#demo/Kaliv`, `#demo/SkyPlayer-Engine` og `#demo/VoiceRig`. Eksemplerne er selvstændige illustrationer. De kontakter ingen produkttjenester.
@@ -22,8 +28,10 @@ Landskabet i visionsafsnittet tegnes lokalt af `dist/landscape.js`. Forsidemotiv
 
 ## Før en eventuel udgivelse
 
+Kør eventuelt `node tests/site.mjs` fra roden med Node.js 22 eller nyere. Testen kontrollerer lokale HTML-links, scripts, demoernes tilknytning og rundvisningen. Eksterne kilder skal tjekkes særskilt.
+
 1. Kontrollér kataloget på mobil og desktop. Kombinér et filter med en søgning, og nulstil en tom resultatliste.
-2. Åbn et projekt med tastaturet. Kontrollér links og luk dialogen med Escape. Åbn en demo fra projektkortet, og genindlæs dens direkte link.
+2. Åbn en produktside med tastaturet, afprøv demoen, og gå tilbage til hele kataloget. Åbn et projekt uden produktside og luk dialogen med Escape. Genindlæs et direkte demolink.
 3. Afprøv visningsskift, billedvinkel og lyd. Kontrollér også de tre eksempler i visionen.
 4. Gennemgå beskrivelserne mod projekternes egne sider. Kataloget henter ikke automatisk ændringer fra GitHub.
 
