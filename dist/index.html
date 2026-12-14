@@ -30,7 +30,8 @@
     <nav class="wrap" aria-label="Hovedmenu">
       <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="32">Ternedal</a>
       <a href="#projekter">Projekter</a>
-      <a href="#om">Om Ternedal</a>
+      <a href="#vision">Vision</a>
+      <a href="#om">Om<span class="wide"> Ternedal</span></a>
       <a class="github" href="https://github.com/Ternedal" aria-label="Ternedal på GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
     </nav>
   </header>
@@ -38,22 +39,37 @@
     <section class="hero" aria-labelledby="heading">
       <div class="wrap">
         <div class="intro">
-          <div class="location">København, Danmark</div>
-          <h1 id="heading">Ternedal<span>.</span></h1>
-          <p>Vi bygger software til dit eget udstyr. Fra lokal AI på din computer til video i VR.</p>
+          <div class="location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.7" ry="10"/><path d="M2 12H22M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/>
+            </svg>København, Danmark
+          </div>
+          <h1 id="heading">Software på<br><span>dine præmisser.</span></h1>
+          <p>Vi bygger software, der giver dig mere ud af dit eget udstyr. Fra en AI, der taler dansk, til video i VR.</p>
+          <div class="actions">
           <a class="primary" href="#projekter">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/>
               <rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/>
             </svg>Udforsk projekter
           </a>
+          <a class="vision-link" href="#vision">Vores vision</a>
+          </div>
         </div>
-        <canvas id="terrain" width="1800" height="1140" aria-hidden="true"></canvas>
+      </div>
+      <div class="panorama">
+        <canvas id="terrain" width="1600" height="660" aria-hidden="true"></canvas>
+        <svg class="routes" viewBox="0 0 1600 660" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M914 370Q1060 33 1248 141Q1415 146 1460 396" fill="none" stroke="#154de0" stroke-width="1.6" stroke-dasharray="4 6"/>
+          <path d="M914 370Q1170 255 1460 396 M1248 141Q1415 146 1460 396" fill="none" stroke="white" opacity=".8" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <path d="M810 153h14m-7-7v14M1400 77h14m-7-7v14M1510 222h14m-7-7v14M1028 535h14m-7-7v14" stroke="#2455ec" stroke-width="1.5"/>
+        </svg>
+        <div class="pins" role="group" aria-label="Udvalgte projekter"></div>
       </div>
     </section>
     <section id="projekter" class="wrap" aria-labelledby="catalog-title">
       <div class="bar">
-        <h2 id="catalog-title">Projekter</h2>
+        <h2 id="catalog-title">Projekter<sup aria-hidden="true"></sup></h2>
         <div class="filters" role="group" aria-label="Filtrér projekter"></div>
         <button id="open-search" aria-expanded="false" aria-label="Søg i projekter" aria-controls="search-box">
           <svg aria-hidden="true"><use href="#search"/></svg>
@@ -66,14 +82,30 @@
       <div class="sr" role="status" id="results"></div>
       <div class="cards"></div>
       <div id="empty" hidden><p>Ingen projekter matcher din søgning.</p><button class="primary">Vis alle projekter</button></div>
+      <button id="more" class="secondary" hidden></button>
       <noscript>Vis projekterne på <a href="https://github.com/Ternedal?tab=repositories">GitHub</a>, eller slå JavaScript til for at bruge kataloget.</noscript>
+    </section>
+    <section id="vision" aria-labelledby="vision-title">
+      <div class="wrap story">
+        <div>
+          <div class="location">Vores vision</div>
+          <h2 id="vision-title">Én personlig AI.<br><span>På tværs af enheder.</span></h2>
+          <p>Vi vil gøre det muligt at begynde en samtale ved skrivebordet, tage den med på telefonen og fortsætte i VR. Din egen computer skal kunne holde styr på samtalen og dine tilladelser.</p>
+          <a class="secondary" href="https://kaliv.dk/">Besøg kaliv.dk</a>
+        </div>
+        <div class="example">
+          <h3>Sådan arbejder projekterne sammen</h3>
+          <div class="modes" role="group" aria-label="Vælg et eksempel"></div>
+          <div id="scenario" aria-live="polite"></div>
+        </div>
+      </div>
     </section>
     <section id="om" aria-labelledby="about-title">
       <div class="wrap">
         <h2 id="about-title">Om Ternedal</h2>
         <div>
-          <p>Ternedal samler softwareprojekter fra København. Mange af dem begynder med et spørgsmål om, hvad man kan få ud af det udstyr, man allerede har.</p>
-          <p>Kaliv er et eksempel. Din computer kan køre en sprogmodel, mens du taler med den fra telefonen. VoiceRig giver den en stemme, og SkyPlayer Engine står for video i VR.</p>
+          <p>Ternedal samler softwareprojekter fra København. Vi undersøger, hvor langt vi kan komme med den computer, telefon og de sensorer, du allerede har.</p>
+          <p>Vi bygger projekterne i dele, som kan bruges igen. SkyPlayer Engine startede som en videoafspiller. I dag kan den samme kode vise video i Kaliv VR og danne grundlag for andre VR-apps.</p>
           <a href="https://github.com/Ternedal?tab=repositories">Se projekterne på GitHub</a>
         </div>
       </div>

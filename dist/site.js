@@ -7,34 +7,65 @@ const input = $('input');
 let selected = 'Alle';
 
 // Parametric line drawings in the same palette as the landscape.
+const waiting = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(items => {
+  for(const entry of items) {
+    if(!entry.isIntersecting) continue;
+    const target=entry.target;
+    waiting.unobserve(target);
+    drawArt(target,target.dataset.art);
+  }
+}, {rootMargin:'250px'});
+
 function illustration(type) {
+  const canvas=document.createElement('canvas');
+  canvas.className='art';
+  canvas.setAttribute('aria-hidden','true');
+  canvas.dataset.art=type;
+  if (waiting) waiting.observe(canvas);
+  else drawArt(canvas,type);
+  return canvas;
+}
+
+function drawArt(canvas,type) {
   const palette = {
-    orbit:['#e4ecff','#254af9'], frames:['#d8f6f1','#008977'], sound:['#ffebd9','#ed601c'],
-    stack:['#f0e9ff','#7340d8'], rings:['#dfedff','#1766ea'], iris:['#fbe3ef','#c32e74'],
-    shape:['#dcf7ed','#067b67'], pages:['#ffeed1','#cc611d'], nodes:['#e5eaff','#4555dd']
+    orbit:['#081444','#2349e7','#82ecff'], frames:['#032b31','#017568','#76ffe1'],
+    sound:['#320e37','#b13a56','#ffb46f'], stack:['#200e49','#783ae1','#d7bdff'],
+    rings:['#072341','#135eb3','#6debff'], iris:['#420c34','#93257a','#ffadd6'],
+    shape:['#0a2834','#127175','#9ff8aa'], pages:['#412011','#b45d16','#ffe578'],
+    nodes:['#1e163b','#4a39ba','#a8e0ff']
   };
-  const [bg,ink] = palette[type];
-  const canvas = document.createElement('canvas');
-  canvas.className = 'art';
-  canvas.setAttribute('aria-hidden', 'true');
-  canvas.width = 1248;
-  canvas.height = 600;
+  const [bg,ink,spark] = palette[type] || palette.orbit;
+  canvas.width = 1040;
+  canvas.height = 500;
   const c = canvas.getContext('2d');
-  c.scale(3,3);
-  c.fillStyle = bg;
+  if (!c) return;
+  c.scale(2.5,2.5);
+  const light = c.createRadialGradient(252,149,4,235,127,254);
+  light.addColorStop(0,ink);
+  light.addColorStop(.83,bg);
+  c.fillStyle = light;
   c.fillRect(0,0,416,200);
   c.translate(208,100);
-  c.lineWidth = 1.15;
-  c.strokeStyle = ink;
   const tau = 2*Math.PI;
-  for(let i=0;i<54;i++) {
-    const t=i/53;
+  c.globalCompositeOperation = 'screen';
+  for(let i=0;i<88;i++) {
+    const t=i/87;
     c.save();
     c.beginPath();
+    c.lineWidth=.9;
+    const gradient=c.createLinearGradient(-167,45,165,-30);
+    gradient.addColorStop(0,ink);
+    gradient.addColorStop(.32,spark);
+    gradient.addColorStop(.54,ink);
+    gradient.addColorStop(.85,spark);
+    gradient.addColorStop(1,ink);
+    c.strokeStyle=gradient;
+    c.globalAlpha=.52+.35*Math.cos(9*t);
     switch(type) {
+      default:
       case 'orbit':
-        c.rotate(t*Math.PI);
-        c.ellipse(0,0,123,49+14*Math.sin(t*tau*3),.55,0,tau);
+        c.rotate(t*Math.PI+.4);
+        c.ellipse(0,0,117+19*Math.sin(t*tau*3),47+22*Math.sin(t*tau*3),.4,0,tau);
         break;
       case 'frames':
         c.translate(-95+190*t,26-52*t);
@@ -81,7 +112,6 @@ function illustration(type) {
     c.stroke();
     c.restore();
   }
-  return canvas;
 }
 
 function element(tag, text, className) {
@@ -102,10 +132,12 @@ function openProject(project) {
     site.href = project.site;
     copy.append(site);
   }
-  const link = element('a',project.site ? 'Se på GitHub' : 'Se på GitHub',
+  const link = element('a',project.site ? 'Se websitets kode på GitHub' : 'Se på GitHub',
     project.site ? '' : 'primary');
   link.href = 'https://github.com/Ternedal/' + project.repo;
   copy.append(link);
+  const oldArt = $('#details canvas');
+  if (oldArt) waiting?.unobserve(oldArt);
   $('#details').replaceChildren(illustration(project.art),copy);
   modal.showModal();
   modal.scrollTop = 0;
@@ -120,30 +152,53 @@ const entries = projects.map(project => {
   button.setAttribute('aria-haspopup','dialog');
   button.onclick = () => openProject(project);
   heading.append(button);
-  copy.append(heading,element('p',project.summary));
+  copy.append(element('div',project.group,'meta'),heading,element('p',project.summary));
   card.append(illustration(project.art),copy);
   cards.append(card);
   return {card,group:project.group,text:[project.name,project.group,project.summary,project.detail,project.repo]
     .join(' ').toLocaleLowerCase('da')};
 });
 
+let expanded = false;
+const more = $('#more');
+const initialCount = 3;
 function filter() {
   const words = input.value.toLocaleLowerCase('da').trim().split(/\s+/);
+  const limit = !expanded && searchBox.hidden && selected==='Alle';
   let count=0;
   for (const {card,group,text} of entries) {
-    card.hidden = (selected !== 'Alle' && selected !== group) || !words.every(word=>text.includes(word));
-    if (!card.hidden) count++;
+    const match = (selected==='Alle' || selected===group) && words.every(word=>text.includes(word));
+    card.hidden = !match || (limit && count>=initialCount);
+    if (match) count++;
   }
   for (const button of $('.filters').children) {
     button.setAttribute('aria-pressed',String(selected===button.textContent));
   }
+  more.hidden = !searchBox.hidden || selected!=='Alle' || count<=initialCount;
+  more.textContent = expanded ? 'Vis færre projekter' : 'Vis alle '+count+' projekter';
+  $('sup').textContent = count;
   $('#empty').hidden = count!==0;
-  $('#results').textContent = count===1 ? '1 projekt' : count+' projekter';
+  const summary = count===1 ? '1 projekt' : count+' projekter';
+  $('#results').textContent = limit && !more.hidden ? 'Viser '+initialCount+' af '+summary : summary;
 }
+
+more.onclick = () => {
+  expanded=!expanded;
+  filter();
+  if (expanded) {
+    const next = entries[initialCount].card;
+    next.querySelector('button').focus({preventScroll:true});
+    next.scrollIntoView({block:'nearest'});
+  }
+  else {
+    $('.filters button').focus({preventScroll:true});
+    $('#projekter').scrollIntoView();
+  }
+};
 
 for(const group of new Set(['Alle',...projects.map(project=>project.group)])) {
   const button = element('button',group);
-  button.onclick = () => { selected=group; filter(); };
+  button.onclick = () => { selected=group; expanded=true; filter(); };
   $('.filters').append(button);
 }
 function toggleSearch() {
@@ -162,6 +217,7 @@ searchButton.onclick = toggleSearch;
 $('#search-box button').onclick = toggleSearch;
 $('#empty button').onclick = () => {
   selected='Alle';
+  expanded=true;
   input.value='';
   filter();
   $('.filters button').focus();
@@ -171,3 +227,58 @@ modal.onclick = event => {
   if (event.target===modal) modal.close();
 };
 filter();
+
+function projectButton(project,label) {
+  const button=element('button',label);
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick=()=>openProject(project);
+  return button;
+}
+
+// Match the three cartographic markers to the featured projects.
+for(const index of [1,0,2]) {
+  const project=projects[index];
+  if (!project) continue;
+  const pin=projectButton(project,'');
+  pin.append(element('span',project.name));
+  pin.setAttribute('aria-label','Se '+project.name);
+  $('.pins').append(pin);
+}
+
+const examples=[
+  {name:'Tale', steps:[
+    ['Kaliv','Du taler dansk i mikrofonen på din telefon.'],
+    ['ModelRig','Din computer omsætter talen til tekst og lader en sprogmodel formulere et svar.'],
+    ['VoiceRig','Stemmen læser svaret op, sætning for sætning.']
+  ]},
+  {name:'Dokumenter', steps:[
+    ['ModelRig','Du tilføjer en PDF til din lokale dokumentsamling.'],
+    ['Kaliv','Du stiller et spørgsmål til indholdet fra din telefon eller computer.'],
+    ['ModelRig','Søgningen finder relevante afsnit, som modellen kan bruge i sit svar.']
+  ]},
+  {name:'VR', steps:[
+    ['Kaliv','Du åbner Kaliv VR på et Quest-headset.'],
+    ['BodyRig','Kropsprofilen og bevægelserne danner grundlag for den figur, klienten viser.'],
+    ['SkyPlayer-Engine','Videoafspilleren kan vise en film på en virtuel skærm eller hele vejen rundt om dig.']
+  ]}
+];
+function showExample(example) {
+  const list=element('ol','');
+  for(const [repo,description] of example.steps) {
+    const project=projects.find(item=>item.repo===repo);
+    const step=element('li','');
+    if (!project) continue;
+    step.append(projectButton(project,project.name),element('p',description));
+    list.append(step);
+  }
+  $('#scenario').replaceChildren(list);
+  for(const option of $('.modes').children) {
+    option.setAttribute('aria-pressed',String(option.textContent===example.name));
+  }
+}
+for(const example of examples) {
+  const option=element('button',example.name);
+  option.onclick=()=>showExample(example);
+  $('.modes').append(option);
+}
+showExample(examples[0]);
