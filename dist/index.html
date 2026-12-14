@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ternedal – Projekter og software fra København</title>
+  <meta name="description" content="Udforsk Ternedals projekter fra Kalivs lokale AI til video i VR med SkyPlayer Engine.">
+  <noscript><style>#demo,#browse,.play,#navigation a[href="#demo"],.modes,.map,.pins{display:none}</style></noscript>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="preload" href="assets/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/ternedal.webp" as="image">
+  <meta name="theme-color" content="#070e19">
+  <meta property="og:title" content="Ternedal · Software på dine præmisser">
+  <meta property="og:description" content="Dansk software fra København. Udforsk projekterne og afprøv idéerne direkte i browseren.">
+  <meta property="og:image" content="assets/ternedal.webp">
+  <script src="common.js" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="demos.js" defer></script>
+  <script src="landscape.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#projekter">Gå til projekter</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.18 1.19a11 11 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07a4.49 4.49 0 0 1 1.18 3.11c0 4.44-2.71 5.42-5.3 5.71.42.37.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+      </g>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Hovedmenu">
+      <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="32">Ternedal</a>
+      <div id="navigation">
+        <a href="#projekter">Projekter</a>
+        <a href="kort.html">Projektkort</a>
+        <a href="#demo">Prøv selv</a>
+        <a href="#vision">Vision</a>
+        <a href="#om">Om Ternedal</a>
+      </div>
+      <a class="github" href="https://github.com/Ternedal" aria-label="Ternedal på GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="heading">
+      <div class="scenery"></div>
+      <div class="wrap">
+        <div class="intro">
+          <div class="eyebrow"><i></i>København, Danmark</div>
+          <h1 id="heading">Software på<br>dine præmisser<span>.</span></h1>
+          <p>Vi bygger en personlig AI, der taler dansk, og teknologi, der tager filmen fra skærmen ind i rummet. Det hele kan køre på dit eget udstyr.</p>
+          <div class="actions">
+            <a class="primary" href="#projekter">Udforsk projekter</a>
+            <a class="play" href="#demo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.6" stroke="currentColor" stroke-width="1.5"/><path d="M10 7.6 17 12l-7 4.4Z" fill="currentColor"/></svg>Prøv selv</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projekter" class="wrap" aria-labelledby="catalog-title">
+      <div class="bar">
+        <h2 id="catalog-title">Udvalgte projekter</h2>
+        <button id="browse" class="secondary" aria-expanded="false" aria-controls="tools">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/>
+            <rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/>
+          </svg>
+          <span>Alle projekter</span><b></b>
+        </button>
+      </div>
+      <div id="tools" hidden>
+        <div class="filters" role="group" aria-label="Filtrér projekter"></div>
+        <label id="search-box">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" aria-label="Søg i projekter" placeholder="Søg i projekter…" maxlength="120">
+        </label>
+      </div>
+      <div class="sr" role="status" id="results"></div>
+      <div class="cards"></div>
+      <div id="empty" hidden><p>Ingen projekter matcher din søgning.</p><button class="secondary">Vis alle projekter</button></div>
+      <a class="explore-map" href="kort.html">
+        <svg viewBox="0 0 34 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M9 10 16 15 26 6M16 15 28 24M16 15 7 26"/>
+          <g fill="#0b1626"><circle cx="7" cy="8" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="28" cy="24" r="3"/><circle cx="7" cy="26" r="3"/><circle cx="16" cy="15" r="5"/></g>
+        </svg>
+        <span>Se, hvordan projekterne hænger sammen</span>
+      </a>
+      <noscript>Vis projekterne på <a href="https://github.com/Ternedal?tab=repositories">GitHub</a>, eller slå JavaScript til for at bruge kataloget.</noscript>
+    </section>
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>Interaktive eksempler</div>
+        <h2 id="demo-title">Prøv selv</h2>
+        <div class="switches" role="group" aria-label="Vælg demo"></div>
+        <div class="lab">
+          <div class="brief">
+            <h3></h3>
+            <p></p>
+            <div class="caption"></div>
+            <a id="info" class="secondary"></a>
+          </div>
+          <div id="workbench"></div>
+        </div>
+      </div>
+    </section>
+    <section id="vision" aria-labelledby="vision-title">
+      <div class="wrap story">
+        <div class="chapter">
+          <div class="eyebrow"><i></i>Visionen for Kaliv</div>
+          <h2 id="vision-title">Én personlig AI.<br>Flere verdener.</h2>
+          <p>Begynd en samtale ved skrivebordet, tag den med på telefonen og fortsæt i VR. Det er målet med Kaliv. Din egen computer skal kunne holde styr på samtalen og dine tilladelser.</p>
+          <div class="modes" role="group" aria-label="Vælg et eksempel"></div>
+          <div id="scenario" aria-live="polite"></div>
+        </div>
+        <div class="map">
+          <canvas id="terrain" width="1600" height="660" aria-hidden="true"></canvas>
+          <div class="pins" role="group" aria-label="Projekter i dette eksempel"></div>
+        </div>
+      </div>
+    </section>
+    <section id="om" class="wrap" aria-labelledby="about-title">
+      <h2 id="about-title">Om Ternedal</h2>
+      <div>
+        <p>Ternedal samler softwareprojekter fra København. Vi undersøger, hvor langt vi kan komme med den computer, telefon og de sensorer, du allerede har.</p>
+        <p>Vi deler teknikken mellem projekterne. Koden bag en selvstændig videoafspiller blev til SkyPlayer Engine, som nu giver Kaliv mulighed for at vise film i VR.</p>
+        <a href="https://github.com/Ternedal?tab=repositories">Se projekterne på GitHub</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="30" height="28">Ternedal</a>
+    <a href="#top">Til toppen</a>
+  </footer>
+  <dialog aria-labelledby="detail-title">
+    <button class="dismiss" aria-label="Luk projekt" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div id="details"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceRig · Stemmeteknologi | Ternedal</title>
+  <meta name="description" content="Giv Kaliv en genkendelig stemme. Lav en stemmeprofil på din Windows-computer med et til ti klip, som du har lov til at bruge.">
+  <meta name="theme-color" content="#070e19">
+  <meta property="og:title" content="VoiceRig · Ternedal">
+  <meta property="og:description" content="Giv Kaliv en genkendelig stemme. Lav en stemmeprofil på din Windows-computer med et til ti klip, som du har lov til at bruge.">
+  <meta property="og:image" content="assets/focus-2.webp">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="product.css">
+  <link rel="preload" href="assets/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <script src="common.js" defer></script>
+  <script src="demos.js" defer></script>
+  <noscript><style>#demo,a[href="#demo"]{display:none}</style></noscript>
+</head>
+<body id="top" class="product mint" data-product="VoiceRig">
+  <a class="skip" href="#teknologi">Gå til teknologi</a>
+  <header>
+    <nav class="wrap" aria-label="Hovedmenu">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="32">Ternedal</a>
+      <div id="navigation">
+        <a href="#demo">Prøv selv</a>
+        <a href="#teknologi">Teknologi</a>
+        <a href="#vision">Vision</a>
+        <a href="#status">Status</a>
+        <a href="kort.html#VoiceRig">Projektkort</a>
+      </div>
+      <a class="secondary overview" href="index.html#katalog">Alle projekter</a>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="product-name">
+      <img class="scene" src="assets/focus-2.webp" width="1024" height="512" alt="" fetchpriority="high">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>Stemmeteknologi</div>
+        <h1 id="product-name">VoiceRig<span>.</span></h1>
+        <p>Giv Kaliv en genkendelig stemme. Lav en stemmeprofil på din Windows-computer med et til ti klip, som du har lov til at bruge.</p>
+        <div class="actions">
+          <a class="primary" href="#demo">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg>Prøv lyden
+          </a>
+          <a class="secondary" href="https://github.com/Ternedal/VoiceRig">Se VoiceRig på GitHub</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <dl class="facts">
+          <div><dt>Status</dt><dd>V1 godkendt på RC25</dd></div>
+          <div><dt>Platform</dt><dd>Windows</dd></div>
+          <div><dt>Stemmeformat</dt><dd>.mrvoice</dd></div>
+      </dl>
+    </div>
+    <section id="demo" aria-labelledby="demo-heading">
+      <div class="wrap lab">
+        <div class="brief">
+          <div class="eyebrow"><i></i>Interaktiv demo</div>
+          <h2 id="demo-heading">Prøv selv</h2>
+          <p></p>
+          <div class="caption"></div>
+        </div>
+        <div id="workbench"></div>
+      </div>
+    </section>
+    <section class="wrap tech" id="teknologi" aria-labelledby="tech-title">
+      <div class="eyebrow"><i></i>Teknologi</div>
+      <h2 id="tech-title">Fra optagelse til stemmeprofil</h2>
+      <div class="pathway">
+          <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4"/></svg><h3>Vælg klip</h3><p>Giv stemmen et navn, og vælg lyd- eller videoklip. FFmpeg henter lyden, og VoiceRig finder passager med tale.</p></article>
+          <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m0-17a4 4 0 0 1 0 8m2 2q4 1 4 7"/></svg><h3>Find den rigtige taler</h3><p>Hvis flere personer taler i optagelserne, skelner VoiceRig mellem dem. Når valget er uklart, kan du lytte til uddrag og selv vælge.</p></article>
+          <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><h3>Tag stemmen med</h3><p>VoiceRig samler de valgte passager og en lydprøve i en .mrvoice-fil. Du kan afprøve stemmen med din egen tekst og installere den i ModelRig.</p></article>
+      </div>
+    </section>
+    <section id="vision" aria-labelledby="vision-title">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow"><i></i>Vision</div>
+          <h2 id="vision-title">En stemme, du kan tage med dig.</h2>
+          <p>En ny sprogmodel skal ikke betyde, at du mister den stemme, du kender. Derfor bygger vi stemmeprofilen som en selvstændig fil, der kan flyttes og genbruges.</p>
+        </div>
+        <section id="status" aria-labelledby="status-title">
+          <div class="meta">Status · <time datetime="2026-12-14">14. december 2026</time></div>
+          <h3 id="status-title">V1 godkendt på RC25</h3>
+          <p>Projektet har godkendt den konkrete V1-kandidat RC25. Udviklingen fortsætter på hovedgrenen. Nye ændringer kræver egen afprøvning med lydklip og lytning.</p>
+          <div class="actions"><a class="source" href="https://github.com/Ternedal/VoiceRig/tree/release/voicerig-v1-physical-rc25">Se den godkendte kandidat</a></div>
+        </section>
+      </div>
+    </section>
+    <div class="wrap further">
+      <a class="next" href="skyplayer.html">
+        <img src="assets/focus-1.webp" alt="" loading="lazy" width="1024" height="512">
+        <span class="meta">Næste projekt</span>
+        <strong>SkyPlayer Engine</strong>
+      </a>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="index.html"><img src="mark.svg" alt="" width="30" height="28">Ternedal</a>
+    <a href="#top">Til toppen</a>
+  </footer>
+</body>
+</html>
