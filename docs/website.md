@@ -10,6 +10,14 @@
 - `cover` vælger en WebP-fil i `dist/assets/` uden filendelsen. Uden den bruges den geometriske tegning fra `art`.
 - `site` er et valgfrit link til projektets egen hjemmeside. Undlad private projekter, endpoints og nøgler.
 
+## Projektkort
+
+`dist/kort.html#ModelRig` åbner kortet med ModelRig i centrum. Uden projektnavn vises Kaliv. Hvert valg får en adresse, så browserens tilbageknap følger den vej, man har taget gennem kortet. Vælg et projekt via listen, en planet eller teksten under Forbindelser.
+
+Vedligehold hvert par én gang i `dist/relations.js`. Brug to `repo`-navne, forbindelsestypen og en sætning, som giver mening fra begge sider. Brug kun `bruger` (fuld streg) ved dokumenteret brug af den anden parts teknologi. Brug `tema` (stiplet streg) ved fagligt slægtskab, oprindelse og fremtidsidéer. Kortet viser et redaktionelt udvalg af forbindelser. Farve og størrelse angiver ingen modenhed eller prioritet.
+
+Koden i `dist/himmel.js` tegner grafikken i browseren. Tekstlisten og projektvælgeren fungerer også uden Canvas. Kontrollér navne og linjer på en smal skærm, når du tilføjer forbindelser.
+
 ## Produktsider
 
 Kaliv, VoiceRig og SkyPlayer Engine har hver sin HTML-fil i `dist/`. Redigér tekst, dato og kildelinks direkte i filen. Hold versionsoplysninger og status adskilt fra visionen. Brug en konkret kilde ved opdatering af status.
@@ -28,7 +36,7 @@ Landskabet i visionsafsnittet tegnes lokalt af `dist/landscape.js`. Forsidemotiv
 
 ## Før en eventuel udgivelse
 
-Kør eventuelt `node tests/site.mjs` fra roden med Node.js 22 eller nyere. Testen kontrollerer lokale HTML-links, scripts, demoernes tilknytning og rundvisningen. Eksterne kilder skal tjekkes særskilt.
+Kør eventuelt `node tests/site.mjs` fra roden med Node.js 22 eller nyere. Testen kontrollerer lokale HTML-links, scripts, demoernes tilknytning, projektkortets forbindelser og rundvisningen. Eksterne kilder skal tjekkes særskilt.
 
 1. Kontrollér kataloget på mobil og desktop. Kombinér et filter med en søgning, og nulstil en tom resultatliste.
 2. Åbn en produktside med tastaturet, afprøv demoen, og gå tilbage til hele kataloget. Åbn et projekt uden produktside og luk dialogen med Escape. Genindlæs et direkte demolink.

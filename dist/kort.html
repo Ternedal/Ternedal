@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projektkort · Ternedal</title>
+  <meta name="description" content="Se hvilke projekter der bruger hinandens teknologi, og følg en idé fra ét Ternedal-projekt til det næste.">
+  <meta name="theme-color" content="#060d19">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="kort.css">
+  <link rel="preload" href="assets/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <script src="common.js" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="relations.js" defer></script>
+  <script src="himmel.js" defer></script>
+  <script src="kort.js" defer></script>
+</head>
+<body id="top">
+  <a href="#detail" class="skip">Gå til valgt projekt</a>
+  <header>
+    <nav class="wrap" aria-label="Hovedmenu">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="32">Ternedal</a>
+      <div id="navigation">
+        <a href="index.html#projekter">Projekter</a>
+        <a aria-current="page" href="kort.html">Projektkort</a>
+        <a href="index.html#demo">Prøv selv</a>
+        <a href="index.html#vision">Vision</a>
+        <a href="index.html#om">Om Ternedal</a>
+      </div>
+      <a class="secondary overview" href="index.html#katalog">Alle projekter</a>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="mast">
+      <h1>Projektkort<span>.</span></h1>
+      <label>Vælg projekt <span class="picker"><select id="choose"></select></span></label>
+    </div>
+    <noscript>Slå JavaScript til for at udforske kortet, eller gå til <a href="index.html">forsiden</a>.</noscript>
+    <div class="explorer" hidden>
+      <div class="field">
+        <div class="space">
+          <canvas id="sky" aria-hidden="true"></canvas>
+          <div id="stars" role="group" aria-label="Vælg et forbundet projekt"></div>
+        </div>
+        <div class="legend"><span>Fælles teknologi</span><span>Fælles emne</span></div>
+      </div>
+      <section id="detail" aria-labelledby="selected" tabindex="-1"></section>
+    </div>
+    <p class="sr" role="status" id="announcement"></p>
+  </main>
+</body>
+</html>

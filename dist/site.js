@@ -159,7 +159,9 @@ function openProject(project) {
   }
   const link=element('a',project.site?'Websitet på GitHub':'Se på GitHub','source');
   link.href='https://github.com/Ternedal/'+project.repo;
-  links.append(link);
+  const mapLink=element('a','Vis på projektkortet','secondary');
+  mapLink.href='kort.html#'+project.repo;
+  links.append(mapLink,link);
   copy.append(links);
   const oldArt = $('#details canvas');
   if (oldArt) waiting?.unobserve(oldArt);
