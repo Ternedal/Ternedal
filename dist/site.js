@@ -1,10 +1,9 @@
 const $ = selector => document.querySelector(selector);
 const cards = $('.cards');
 const modal = $('dialog');
-const searchButton = $('#open-search');
-const searchBox = $('#search-box');
-const input = $('input');
+const input = $('#search-box input');
 let selected = 'Alle';
+let catalogue = false;
 
 // Parametric line drawings in the same palette as the landscape.
 const waiting = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(items => {
@@ -121,112 +120,31 @@ function element(tag, text, className) {
   return node;
 }
 
-function openProject(project) {
-  const copy = element('div','','copy');
-  const title = element('h2',project.name);
-  title.id = 'detail-title';
-  copy.append(element('div',project.group,'meta'), title,
-    element('p',project.summary), element('p',project.detail));
-  if (project.site) {
-    const site = element('a','Besøg '+new URL(project.site).hostname,'primary');
-    site.href = project.site;
-    copy.append(site);
-  }
-  const link = element('a',project.site ? 'Se websitets kode på GitHub' : 'Se på GitHub',
-    project.site ? '' : 'primary');
-  link.href = 'https://github.com/Ternedal/' + project.repo;
-  copy.append(link);
-  const oldArt = $('#details canvas');
-  if (oldArt) waiting?.unobserve(oldArt);
-  $('#details').replaceChildren(illustration(project.art),copy);
-  modal.showModal();
-  modal.scrollTop = 0;
+const menu=$('#menu');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded',String(open));
+  $('header').classList.toggle('open',open);
 }
-
-const entries = projects.map(project => {
-  const card = element('article','','card');
-  const copy = element('div','','copy');
-  const heading = element('h3','');
-  const button = element('button',project.name);
-  button.setAttribute('aria-label',project.name);
-  button.setAttribute('aria-haspopup','dialog');
-  button.onclick = () => openProject(project);
-  heading.append(button);
-  copy.append(element('div',project.group,'meta'),heading,element('p',project.summary));
-  card.append(illustration(project.art),copy);
-  cards.append(card);
-  return {card,group:project.group,text:[project.name,project.group,project.summary,project.detail,project.repo]
-    .join(' ').toLocaleLowerCase('da')};
+menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',event=>{
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && $('header').classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
 });
 
-let expanded = false;
-const more = $('#more');
-const initialCount = 3;
-function filter() {
-  const words = input.value.toLocaleLowerCase('da').trim().split(/\s+/);
-  const limit = !expanded && searchBox.hidden && selected==='Alle';
-  let count=0;
-  for (const {card,group,text} of entries) {
-    const match = (selected==='Alle' || selected===group) && words.every(word=>text.includes(word));
-    card.hidden = !match || (limit && count>=initialCount);
-    if (match) count++;
-  }
-  for (const button of $('.filters').children) {
-    button.setAttribute('aria-pressed',String(selected===button.textContent));
-  }
-  more.hidden = !searchBox.hidden || selected!=='Alle' || count<=initialCount;
-  more.textContent = expanded ? 'Vis færre projekter' : 'Vis alle '+count+' projekter';
-  $('sup').textContent = count;
-  $('#empty').hidden = count!==0;
-  const summary = count===1 ? '1 projekt' : count+' projekter';
-  $('#results').textContent = limit && !more.hidden ? 'Viser '+initialCount+' af '+summary : summary;
+function picture(project) {
+  if (!project.cover) return illustration(project.art);
+  const photo = document.createElement('img');
+  photo.className='art';
+  photo.alt='';
+  photo.loading='lazy';
+  photo.src='assets/'+project.cover+'.webp';
+  return photo;
 }
-
-more.onclick = () => {
-  expanded=!expanded;
-  filter();
-  if (expanded) {
-    const next = entries[initialCount].card;
-    next.querySelector('button').focus({preventScroll:true});
-    next.scrollIntoView({block:'nearest'});
-  }
-  else {
-    $('.filters button').focus({preventScroll:true});
-    $('#projekter').scrollIntoView();
-  }
-};
-
-for(const group of new Set(['Alle',...projects.map(project=>project.group)])) {
-  const button = element('button',group);
-  button.onclick = () => { selected=group; expanded=true; filter(); };
-  $('.filters').append(button);
-}
-function toggleSearch() {
-  const show = searchBox.hidden;
-  searchBox.hidden = !show;
-  searchButton.setAttribute('aria-expanded',String(show));
-  input.value = '';
-  filter();
-  (show ? input : searchButton).focus();
-}
-input.oninput = filter;
-input.onkeydown = event => {
-  if (event.key==='Escape') {event.preventDefault();toggleSearch();}
-};
-searchButton.onclick = toggleSearch;
-$('#search-box button').onclick = toggleSearch;
-$('#empty button').onclick = () => {
-  selected='Alle';
-  expanded=true;
-  input.value='';
-  filter();
-  $('.filters button').focus();
-};
-$('.dismiss').onclick = () => modal.close();
-modal.onclick = event => {
-  if (event.target===modal) modal.close();
-};
-filter();
 
 function projectButton(project,label) {
   const button=element('button',label);
@@ -235,15 +153,95 @@ function projectButton(project,label) {
   return button;
 }
 
-// Match the three cartographic markers to the featured projects.
-for(const index of [1,0,2]) {
-  const project=projects[index];
-  if (!project) continue;
-  const pin=projectButton(project,'');
-  pin.append(element('span',project.name));
-  pin.setAttribute('aria-label','Se '+project.name);
-  $('.pins').append(pin);
+function openProject(project) {
+  const copy = element('div','','copy');
+  const title = element('h2',project.name);
+  title.id = 'detail-title';
+  copy.append(element('div',project.group,'meta'),title,element('p',project.summary),element('p',project.detail));
+  const links=element('div','','actions');
+  if (demos.has(project.repo)) {
+    const demo=element('a','Prøv demoen','primary');
+    demo.href='#demo/'+project.repo;
+    demo.onclick=event=>{
+      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      modal.close();
+      if(location.hash===demo.hash) visitDemo();
+      else location.hash=demo.hash;
+    };
+    links.append(demo);
+  }
+  if (project.site) {
+    const site = element('a','Besøg '+new URL(project.site).hostname,'secondary');
+    site.href = project.site;
+    links.append(site);
+  }
+  const link=element('a',project.site?'Websitet på GitHub':'Se på GitHub','source');
+  link.href='https://github.com/Ternedal/'+project.repo;
+  links.append(link);
+  copy.append(links);
+  const oldArt = $('#details canvas');
+  if (oldArt) waiting?.unobserve(oldArt);
+  $('#details').replaceChildren(picture(project),copy);
+  modal.showModal();
+  modal.scrollTop=0;
 }
+
+const entries=projects.map((project,index)=>{
+  const card=element('article','','card');
+  const copy=element('div','','copy');
+  const heading=element('h3','');
+  const button=projectButton(project,project.name);
+  button.setAttribute('aria-label',project.name);
+  heading.append(button);
+  copy.append(element('div',project.group,'meta'),heading,element('p',project.summary));
+  card.append(picture(project),copy);
+  card.hidden=index>=3;
+  cards.append(card);
+  return {card,group:project.group,text:[project.name,project.group,project.summary,project.detail,project.repo]
+    .join(' ').toLocaleLowerCase('da')};
+});
+function filter() {
+  const words=input.value.toLocaleLowerCase('da').trim().split(/\s+/);
+  let count=0;
+  entries.forEach(({card,group,text},index)=>{
+    const matches=(selected==='Alle' || selected===group) && words.every(word=>text.includes(word));
+    card.hidden=catalogue ? !matches : index>=3;
+    if (!card.hidden) count++;
+  });
+  for (const button of $('.filters').children) {
+    button.setAttribute('aria-pressed',String(selected===button.textContent));
+  }
+  $('#empty').hidden=count!==0;
+  $('#results').textContent=count===1?'1 projekt':count+' projekter';
+}
+function toggleCatalogue() {
+  catalogue=!catalogue;
+  cards.classList.toggle("expanded",catalogue);
+  $('#browse').setAttribute('aria-expanded',String(catalogue));
+  $('#tools').hidden=!catalogue;
+  $('#catalog-title').textContent=catalogue?'Projektkatalog':'Udvalgte projekter';
+  $('#browse span').textContent=catalogue?'Vis udvalgte':'Alle projekter';
+  $('#browse b').hidden=catalogue;
+  filter();
+}
+$('#browse b').textContent=projects.length;
+$('#browse').onclick=toggleCatalogue;
+for (const group of new Set(['Alle',...projects.map(p=>p.group)])) {
+  const button=element('button',group);
+  button.onclick=()=>{selected=group; filter();};
+  $('.filters').append(button);
+}
+input.oninput=filter;
+$('#empty button').onclick=()=>{
+  selected='Alle';
+  input.value='';
+  filter();
+  input.focus();
+};
+$('.dismiss').onclick=()=>modal.close();
+modal.onclick=event=>{ if(event.target===modal) modal.close(); };
+filter();
 
 const examples=[
   {name:'Tale', steps:[
@@ -264,11 +262,20 @@ const examples=[
 ];
 function showExample(example) {
   const list=element('ol','');
+  const pins=$('.pins');
+  pins.replaceChildren();
+  const shown=new Set();
   for(const [repo,description] of example.steps) {
     const project=projects.find(item=>item.repo===repo);
     const step=element('li','');
     if (!project) continue;
-    step.append(projectButton(project,project.name),element('p',description));
+    if(!shown.has(repo)) {
+      const pin=projectButton(project,project.name);
+      pins.append(pin);
+      shown.add(repo);
+    }
+    const label=projectButton(project,project.name);
+    step.append(label,element('p',description));
     list.append(step);
   }
   $('#scenario').replaceChildren(list);

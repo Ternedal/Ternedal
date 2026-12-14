@@ -1,6 +1,6 @@
 // A continuous relief built from projected cross-sections. All coordinates
 // refer to the same view as the three project markers in site.css.
-(() => {
+function drawTerrain() {
   const canvas = document.getElementById('terrain');
   const scale = Math.min(1.7, Math.max(.9, canvas.clientWidth * devicePixelRatio / 1600));
   canvas.width = Math.round(1600*scale);
@@ -108,4 +108,14 @@
   shade.addColorStop(1,'#f8fbff00');
   c.fillStyle=shade;
   c.fillRect(0,0,w,h);
-})();
+}
+if (typeof IntersectionObserver === 'undefined') drawTerrain();
+else {
+  const mapObserver=new IntersectionObserver(events=>{
+    if(events.some(event=>event.isIntersecting)) {
+      mapObserver.disconnect();
+      drawTerrain();
+    }
+  },{rootMargin:'320px'});
+  mapObserver.observe(document.getElementById('terrain'));
+}

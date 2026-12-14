@@ -1,17 +1,17 @@
 // The order here is also the default order in the catalogue.
 const projects = [
   {
-    name: 'Kaliv', repo: 'Kaliv', site: 'https://kaliv.dk/', group: 'Lokal AI', art: 'orbit',
+    name: 'Kaliv', repo: 'Kaliv', cover: 'focus-0', site: 'https://kaliv.dk/', group: 'Lokal AI', art: 'orbit',
     summary: 'En personlig AI, du kan tale med på dansk fra din computer, telefon eller i VR.',
     detail: 'Kaliv bruger ModelRig på din egen computer. Du kan stille spørgsmål til dine dokumenter og skifte mellem Windows, Android og Quest. På projektsiden kan du se, hvilke funktioner der er afprøvet på de enkelte enheder.'
   },
   {
-    name: 'SkyPlayer Engine', repo: 'SkyPlayer-Engine', group: 'Medier og VR', art: 'frames',
+    name: 'SkyPlayer Engine', repo: 'SkyPlayer-Engine', cover: 'focus-1', group: 'Medier og VR', art: 'frames',
     summary: 'En videoafspiller til VR, der kan vise både flad og sfærisk video.',
     detail: 'Motoren er en Unity-pakke til Android og Quest. Den håndterer afspilning og projektion med OpenXR, mens den enkelte app bestemmer, hvordan du vælger video og styrer afspilleren. Kaliv VR bruger pakken.'
   },
   {
-    name: 'VoiceRig', repo: 'VoiceRig', group: 'Lokal AI', art: 'sound',
+    name: 'VoiceRig', repo: 'VoiceRig', cover: 'focus-2', group: 'Lokal AI', art: 'sound',
     summary: 'Lav en lokal stemmeprofil til Kaliv ud fra korte lyd- eller videoklip.',
     detail: 'VoiceRig finder den relevante taler i klippene og bygger en profil på Windows. ModelRig kan derefter bruge profilen til at læse svar højt. Talegenkendelsen ligger i ModelRig.'
   },
